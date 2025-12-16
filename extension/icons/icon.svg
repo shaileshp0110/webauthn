@@ -1,0 +1,54 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0f"/>
+      <stop offset="100%" style="stop-color:#16161f"/>
+    </linearGradient>
+    <linearGradient id="keyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4aa"/>
+      <stop offset="100%" style="stop-color:#00a080"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="128" height="128" rx="24" fill="url(#bgGrad)"/>
+  
+  <!-- Grid pattern -->
+  <g opacity="0.1">
+    <line x1="32" y1="0" x2="32" y2="128" stroke="white" stroke-width="0.5"/>
+    <line x1="64" y1="0" x2="64" y2="128" stroke="white" stroke-width="0.5"/>
+    <line x1="96" y1="0" x2="96" y2="128" stroke="white" stroke-width="0.5"/>
+    <line x1="0" y1="32" x2="128" y2="32" stroke="white" stroke-width="0.5"/>
+    <line x1="0" y1="64" x2="128" y2="64" stroke="white" stroke-width="0.5"/>
+    <line x1="0" y1="96" x2="128" y2="96" stroke="white" stroke-width="0.5"/>
+  </g>
+  
+  <!-- Key icon -->
+  <g transform="translate(24, 24)" filter="url(#glow)">
+    <path d="M72 8L64 16M48.78 39.22C52.2614 42.6962 54.2358 47.3984 54.2358 52.305C54.2358 57.2116 52.2614 61.9138 48.78 65.39C45.3038 68.8714 40.6016 70.8458 35.695 70.8458C30.7884 70.8458 26.0862 68.8714 22.61 65.39C19.1286 61.9138 17.1542 57.2116 17.1542 52.305C17.1542 47.3984 19.1286 42.6962 22.61 39.22C26.0862 35.7386 30.7884 33.7642 35.695 33.7642C40.6016 33.7642 45.3038 35.7386 48.78 39.22V39.22ZM48.78 39.22L56 32M56 32L68 44L80 32L68 20M56 32L68 20" 
+          stroke="url(#keyGrad)" 
+          stroke-width="5" 
+          stroke-linecap="round" 
+          stroke-linejoin="round"
+          fill="none"/>
+  </g>
+  
+  <!-- Lock overlay -->
+  <g transform="translate(76, 76)" opacity="0.9">
+    <rect x="4" y="16" width="28" height="22" rx="3" fill="url(#keyGrad)"/>
+    <path d="M10 16V12C10 8.68629 12.6863 6 16 6H20C23.3137 6 26 8.68629 26 12V16" 
+          stroke="url(#keyGrad)" 
+          stroke-width="3" 
+          stroke-linecap="round"
+          fill="none"/>
+    <circle cx="18" cy="25" r="3" fill="#0a0a0f"/>
+  </g>
+</svg>
+

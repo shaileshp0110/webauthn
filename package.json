@@ -1,0 +1,33 @@
+{
+  "name": "webauthn-prf-workspace",
+  "version": "1.0.0",
+  "description": "WebAuthn PRF Encryption SDK and Browser Extension Demo",
+  "private": true,
+  "workspaces": [
+    "sdk"
+  ],
+  "scripts": {
+    "build:sdk": "cd sdk && npm run build",
+    "build:icons": "node scripts/generate-icons.js",
+    "build:extension": "npm run build:icons && cp sdk/dist/index.js extension/lib/webauthn-prf-sdk.js 2>/dev/null || true",
+    "build": "npm run build:sdk && npm run build:extension",
+    "dev": "cd sdk && npm run dev",
+    "install:all": "npm install && cd sdk && npm install",
+    "clean": "rimraf sdk/dist extension/lib/webauthn-prf-sdk.js",
+    "clean:all": "rimraf sdk/dist extension/lib/webauthn-prf-sdk.js node_modules sdk/node_modules"
+  },
+  "devDependencies": {
+    "rimraf": "^6.0.1",
+    "sharp": "^0.33.0"
+  },
+  "keywords": [
+    "webauthn",
+    "prf",
+    "encryption",
+    "passkey",
+    "browser-extension"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebAuthn PRF Encryption</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Animated background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg class="key-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        </svg>
+        <h1>PRF Vault</h1>
+      </div>
+      <p class="tagline">Hardware-backed encryption with WebAuthn</p>
+    </header>
+
+    <!-- Status indicator -->
+    <div class="status-bar" id="statusBar">
+      <span class="status-dot"></span>
+      <span class="status-text" id="statusText">Ready</span>
+    </div>
+
+    <!-- Tab navigation -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="register">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/>
+          <line x1="16" y1="11" x2="22" y2="11"/>
+        </svg>
+        Register
+      </button>
+      <button class="tab" data-tab="encrypt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Encrypt
+      </button>
+      <button class="tab" data-tab="decrypt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+        </svg>
+        Decrypt
+      </button>
+    </nav>
+
+    <!-- Register Panel -->
+    <section class="panel active" id="registerPanel">
+      <div class="card">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Create Passkey
+        </h2>
+        <p class="description">Register a new passkey with PRF support for encryption capabilities.</p>
+        
+        <div class="form-group">
+          <label for="userName">Username</label>
+          <input type="text" id="userName" placeholder="Enter your username" value="demo-user">
+        </div>
+        
+        <button class="btn primary" id="registerBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Register Passkey
+        </button>
+
+        <div class="credential-info" id="credentialInfo" style="display: none;">
+          <h3>✓ Passkey Registered</h3>
+          <div class="info-item">
+            <span class="label">Credential ID:</span>
+            <code id="credentialId"></code>
+          </div>
+          <div class="info-item">
+            <span class="label">PRF Support:</span>
+            <span class="badge" id="prfStatus"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div>
+          <strong>Important:</strong> If you delete this passkey, all encrypted data will be permanently lost!
+        </div>
+      </div>
+    </section>
+
+    <!-- Encrypt Panel -->
+    <section class="panel" id="encryptPanel">
+      <div class="card">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Encrypt Message
+        </h2>
+        <p class="description">Use your passkey to encrypt a secret message.</p>
+        
+        <div class="form-group">
+          <label for="plaintext">Message to Encrypt</label>
+          <textarea id="plaintext" placeholder="Enter your secret message..." rows="4"></textarea>
+        </div>
+        
+        <button class="btn primary" id="encryptBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Encrypt with Passkey
+        </button>
+
+        <div class="result-box" id="encryptResult" style="display: none;">
+          <h3>🔐 Encrypted Data</h3>
+          <div class="code-block">
+            <code id="encryptedOutput"></code>
+            <button class="copy-btn" id="copyEncrypted" title="Copy to clipboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decrypt Panel -->
+    <section class="panel" id="decryptPanel">
+      <div class="card">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+          </svg>
+          Decrypt Message
+        </h2>
+        <p class="description">Use your passkey to decrypt an encrypted message.</p>
+        
+        <!-- Stored Messages Section -->
+        <div class="stored-messages" id="storedMessages">
+          <div class="stored-header">
+            <label>Stored Encrypted Messages</label>
+            <button class="refresh-btn" id="refreshStoredBtn" title="Refresh list">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 4v6h-6M1 20v-6h6"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+            </button>
+          </div>
+          <div class="messages-list" id="messagesList">
+            <div class="empty-state">No encrypted messages stored</div>
+          </div>
+        </div>
+
+        <div class="divider">
+          <span>OR paste manually</span>
+        </div>
+        
+        <div class="form-group">
+          <label for="ciphertext">Encrypted Data</label>
+          <textarea id="ciphertext" placeholder="Paste encrypted data here..." rows="4"></textarea>
+        </div>
+        
+        <button class="btn primary" id="decryptBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+          </svg>
+          Decrypt with Passkey
+        </button>
+
+        <div class="result-box success" id="decryptResult" style="display: none;">
+          <h3>🔓 Decrypted Message</h3>
+          <div class="message-output" id="decryptedOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Powered by WebAuthn PRF Extension</p>
+      <a href="https://blog.millerti.me/2023/01/22/encrypting-data-in-the-browser-using-webauthn/" target="_blank" rel="noopener">
+        Learn more →
+      </a>
+    </footer>
+  </div>
+
+  <script src="lib/webauthn-prf-sdk.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
+
